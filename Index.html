@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Love Check 💖</title><style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #F3A2BE, #81BFB7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Segoe UI', sans-serif;
+        color: #2b2b2b;
+    }
+
+    .card {
+        width: 90%;
+        max-width: 380px;
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(15px);
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 15px 35px rgba(129, 191, 183, 0.35);
+        text-align: center;
+    }
+
+    .card small {
+        color: #F3A2BE; /* Bubble Gum */
+        letter-spacing: 1px;
+        font-weight: 600;
+    }
+
+    h1 {
+        margin: 10px 0 20px;
+        font-size: 1.3rem;
+        color: #444;
+        line-height: 1.4;
+    }
+
+    input {
+        width: 100%;
+        padding: 14px;
+        border-radius: 12px;
+        border: 1px solid #C6E6E3; /* Mint */
+        outline: none;
+        font-size: 1rem;
+        margin-bottom: 15px;
+        background: #F0F9F8; /* Candy Floss */
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 14px;
+        font-size: 1.1rem;
+        background: linear-gradient(135deg, #F3A2BE, #FFD3DD); /* Bubble Gum → Cotton Candy */
+        color: #333;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    button:hover {
+        opacity: 0.9;
+    }
+
+    .msg {
+        margin-top: 15px;
+        font-size: 0.95rem;
+        font-weight: 500;
+    }
+</style></head><body><div class="card">
+    <small>A LITTLE LOVE CHECK 💕</small>
+    <h1>
+        Answer to unlock our story 💖<br>
+        <span style="font-size: 0.9rem; color: #777;">
+            Only 3 answers are correct for this question
+        </span>
+    </h1><input type="text" id="answer" placeholder="What is my favorite dessert? 🍰">
+
+<button onclick="unlock()">Unlock 🔓</button>
+
+<div class="msg" id="msg"></div>
+
+</div><script>
+function unlock() {
+    const input = document.getElementById("answer").value.trim().toLowerCase();
+    const msg = document.getElementById("msg");
+
+    // ✅ VALID ANSWERS
+    const correctAnswers = [
+        "jalebi",
+        "gulab jamun",
+        "rasmalai"
+    ];
+
+    if (correctAnswers.includes(input)) {
+        msg.style.color = "#2e8b57"; /* Wintergreen shade */
+        msg.innerHTML = "Unlocked 💖 Taking you to our story…";
+        setTimeout(() => {
+            window.location.href = "propos.html";
+        }, 1200);
+    } else {
+        msg.style.color = "#d46a7e";
+        msg.innerHTML = "Hmm… try again 😒 You don't know me?";
+    }
+}
+</script></body>
+</html>
